@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1016"><title>3D Sticker Calculator</title>
+<style>
+:root{--bg:#0d1016;--cd:#171b24;--c2:#1f2430;--tx:#eef1f8;--mu:#8a93a8;--ac:#8b7bff;--gn:#35d07f;--rd:#ff5d6c;--bd:#2a3040;color-scheme:dark}
+[data-t=l]{--bg:#eff1f6;--cd:#fff;--c2:#eef0f6;--tx:#161a24;--mu:#636c80;--ac:#5b47e8;--gn:#0f9d58;--rd:#d93a4a;--bd:#dde1ea;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.ib{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;width:40px;height:40px;font-size:18px;margin-left:6px}
+main{padding:12px 12px calc(90px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+.tab{display:none}.tab.on{display:block;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:16px}.mu{color:var(--mu)}.g{color:var(--gn)}.r{color:var(--rd)}
+.hero{text-align:center;padding:22px 12px}.big{font-size:44px;font-weight:800;letter-spacing:-1px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.k{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:left;color:var(--tx);font:inherit;min-width:0}
+.k small{display:block;color:var(--mu);font-size:12px}.k b{font-size:20px;display:block;overflow-wrap:anywhere}
+.f{margin:10px 0}.fl{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mu);font-size:13px}.nu{display:flex;align-items:center;gap:4px}.nu i{font-style:normal;min-width:26px}
+input,select,textarea{background:var(--c2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px;font:16px system-ui;max-width:100%}
+.nu input{width:92px;text-align:right}select{width:100%;margin:6px 0}input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--ac);height:28px}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--bd)}.rw span{color:var(--mu)}.rw b{text-align:right}
+.wr{background:rgba(255,93,108,.12);border:1px solid var(--rd);color:var(--rd);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:600 11px system-ui;padding:6px 2px;border-radius:12px}nav span{display:block;font-size:20px}nav .on{color:var(--ac);background:var(--c2)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:600 15px system-ui;margin:6px 6px 0 0}.btn.s{background:var(--c2);color:var(--tx)}.btn.d{background:var(--rd)}
+.ex{border-top:1px solid var(--bd);padding:8px 0}.ex>input{width:100%}.ex2{display:flex;gap:6px;margin-top:6px;align-items:center}.ex2 select{margin:0;flex:1.4}.ex2 input{width:90px}.ex2 .ib{margin:0;flex:none}
+svg.ch{width:100%;display:block;touch-action:pan-y}.ch text{fill:var(--mu);font-size:9px}.ch .z{stroke:var(--mu);stroke-dasharray:3 3}.ch .cu{stroke:var(--tx)}.tip{font-size:13px;color:var(--mu);min-height:20px}
+.bar{height:8px;border-radius:4px;background:var(--c2);overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}td{border-top:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}#md.on{display:flex}
+#mb{background:var(--cd);width:100%;max-width:640px;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+pre{white-space:pre-wrap;background:var(--c2);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}textarea{width:100%;height:150px;font:12px ui-monospace,Menlo,monospace}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:11px;font:600 15px system-ui}.seg .on,.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chips button{background:var(--c2);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:7px 13px;font:600 13px system-ui}
+details.cd>summary,details.dt>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}details.dt{border-top:1px solid var(--bd);padding:10px 0}details.dt[open]>summary{margin-bottom:6px}details.dt>summary b{text-align:right}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cg .btn{margin:0}.btn.sm{padding:6px 10px;margin:0 0 0 4px;font-size:13px}.btn:disabled{opacity:.4}
+.rec{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--bd);font-size:14px;align-items:center}.rec>div:last-child{display:flex;flex:none}.rec.off{opacity:.5}.rec.off b{text-decoration:line-through}
+</style></head><body>
+<div class="top"><b>3D Sticker Calculator</b><span><button class="ib" id="th" aria-label="Тема">◐</button><button class="ib" id="dt" aria-label="Данные">⇅</button></span></div>
+<main><div class="tab on" id="t0"></div><div class="tab" id="t1"></div><div class="tab" id="t2"></div><div class="tab" id="t3"></div></main>
+<nav><button class="on" data-tab="0"><span>◎</span>Итоги</button><button data-tab="1"><span>⚙</span>Производство</button><button data-tab="2"><span>🛒</span>Wildberries</button><button data-tab="3"><span>📈</span>Аналитика</button></nav>
+<div id="md"><div id="mb"></div></div>
+<script id="core">
+const n=x=>Number.isFinite(x)?x:0,dv=(a,b)=>b>0?n(a/b):0,mx=Math.max,mn=Math.min;
+const D={cap:5000,res:500,ads:0,shape:'circle',d:30,w:40,h:30,area:700,th:1.5,dens:1.1,loss:15,def:10,rp:1200,rm:500,rn:1,fm:'print',pq:300,pc:1500,sc:60,sw:210,sh:297,gap:3,mar:5,sn:5,ink:5,cut:3,waste:5,plan:0,k:5,pk:10,pn:60,price:339,comm:25,log:65,rlog:50,buy:90,stor:0,acc:0,taxr:6,taxb:'rev',sold:54,extra:0,orn:0,opq:0,osn:0,opn:0,g0:0,g0c:0,
+ex:[{n:'Электронные весы',t:'once',v:400},{n:'Шприцы и расходники',t:'batch',v:300},{n:'Средства защиты (перчатки, очки)',t:'once',v:500}]};
+function geo(s){let A,bw,bh;if(s.shape==='circle'){A=Math.PI*(s.d/2)**2;bw=bh=s.d}else if(s.shape==='square'){A=s.w*s.w;bw=bh=s.w}else if(s.shape==='rect'){A=s.w*s.h;bw=s.w;bh=s.h}else{A=s.area;bw=bh=Math.sqrt(s.area)}return{A,bw,bh}}
+const grid=(W,H,a,b,g)=>a>0&&b>0&&W>0&&H>0?mx(0,Math.floor((W+g)/(a+g)))*mx(0,Math.floor((H+g)/(b+g))):0;
+function hex(W,H,d,g){const p=d+g;if(d<=0||d>W||d>H)return 0;const c=Math.floor((W+g)/p),r=Math.floor((H-d)/(p*.866))+1,c2=(c-1)*p+p/2+d<=W+1e-9?c:c-1;return Math.ceil(r/2)*c+Math.floor(r/2)*mx(c2,0)}
+function perSheet(s,g){const W=s.sw-2*s.mar,H=s.sh-2*s.mar;let r=mx(grid(W,H,g.bw,g.bh,s.gap),grid(W,H,g.bh,g.bw,s.gap));if(s.shape==='circle')r=mx(r,hex(W,H,g.bw,s.gap),hex(H,W,g.bw,s.gap));return r}
+function calc(s){const g=geo(s),c={g};
+c.V=g.A*s.th/1000;c.M=c.V*s.dens;c.Mf=dv(c.M,1-mn(s.loss,95)/100);c.rpg=dv(s.rp,s.rm);c.rcost=c.Mf*c.rpg;c.rtot=s.rm*s.rn;c.rbuy=s.rp*mx(0,s.rn-s.orn);c.rmax=c.Mf>0?Math.floor(c.rtot/c.Mf+1e-9):0;
+if(s.fm==='print'){c.fu=dv(s.pc,s.pq);c.fmax=Math.floor(s.pq);c.ps=0;c.us=0}else{c.ps=perSheet(s,g);c.us=Math.floor(c.ps*(1-mn(s.waste,99)/100)+1e-9);c.fmax=c.us*Math.floor(s.sn)}
+c.max=mn(c.rmax,c.fmax);const want=s.plan>0?Math.floor(s.plan):c.max;c.prod=mx(0,mn(want,c.max));
+c.lim=s.plan>0&&s.plan<=c.max?'ваш план':c.rmax<c.fmax?'смола':c.fmax<c.rmax?'плёнка':'смола и плёнка';
+c.good=Math.floor(c.prod*(1-mn(s.def,100)/100)+1e-9);c.bad=c.prod-c.good;c.sets=mn(Math.floor(dv(c.good,s.k)+1e-9),Math.floor(s.pn));c.left=c.good-c.sets*s.k;
+if(s.fm==='print'){c.need=0;c.fuse=c.prod*c.fu;c.fbuy=c.fu*mx(0,s.pq-s.opq);c.fleft=(s.pq-c.prod)*c.fu}else{c.need=c.us>0?Math.ceil(c.prod/c.us):0;c.fuse=c.need*(s.sc+s.ink+s.cut);c.fbuy=mx(0,s.sn-s.osn)*s.sc+c.need*(s.ink+s.cut);c.fleft=(s.sn-c.need)*s.sc}
+let once=0,bt=0,es=0,ev=0;for(const e of s.ex){if(e.x)continue;const v=n(+e.v);if(e.t==='once'){if(!e.o)once+=v}else if(e.t==='batch')bt+=v;else if(e.t==='sticker')es+=v*c.prod;else ev+=v}
+c.once=once;c.bt=bt;c.es=es;c.esv=ev;c.exs=ev*c.sets;c.pbuy=s.pk*mx(0,s.pn-s.opn);c.puse=s.pk*c.sets;c.pleft=c.pbuy-c.puse;
+c.rleftg=c.rtot-c.prod*c.Mf;c.ruse=c.prod*c.rcost;c.rleftv=c.rleftg*c.rpg;
+c.batch=c.ruse+c.fuse+bt+es;c.cst=dv(c.batch,c.good);c.cset=s.k*c.cst+s.pk+ev;c.cbatch=c.batch+c.sets*(s.pk+ev);
+c.buy=once+c.rbuy+c.fbuy+c.pbuy+bt+es+c.exs;c.inv=c.buy+s.ads;c.mat=c.rleftv+c.fleft+c.pleft;c.avail=c.sets+s.g0;c.cavg=dv(c.sets*c.cset+s.g0*s.g0c,c.avail);return c}
+function wb(s,c,P,so){so=mx(0,mn(Math.floor(n(so)),c.avail));const ord=so>0?Math.ceil(so/(mx(s.buy,1)/100)-1e-9):0,r={so,ord,P};
+r.rev=so*P;r.comm=r.rev*s.comm/100;r.lg=ord*s.log;r.rl=(ord-so)*s.rlog;r.st=s.stor;r.ac=s.acc;r.ads=s.ads;r.ex=s.extra;r.cogs=so*c.cavg;
+r.rec=r.rev-r.comm-r.lg-r.rl-r.st-r.ac-r.ads-r.ex;r.pre=r.rec-r.cogs-c.once;r.tax=mx(0,s.taxb==='rev'?r.rev:r.pre)*s.taxr/100;
+r.net=r.pre-r.tax;r.cash=s.cap-c.buy+r.rec-r.tax;r.unsold=(c.avail-so)*c.cavg+c.left*c.cst;r.pps=dv(r.net,so)||(so>0?n(r.net/so):0);r.mar=dv(r.net,r.rev)||(r.rev>0?n(r.net/r.rev):0);r.roi=c.buy>0?n(r.net/c.buy):0;return r}
+function minPrice(s,c){let lo=0,hi=1e5;if(wb(s,c,hi,s.sold).net<0)return null;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(wb(s,c,m,s.sold).net>=0)hi=m;else lo=m}return hi}
+function payback(s,c){if(c.avail<1||wb(s,c,s.price,c.avail).cash<s.cap)return null;let lo=1,hi=c.avail;while(lo<hi){const m=(lo+hi)>>1;if(wb(s,c,s.price,m).cash>=s.cap)hi=m;else lo=m+1}return lo}
+</script>
+<script>
+const $=i=>document.getElementById(i),K='st3d_v1',clone=o=>JSON.parse(JSON.stringify(o)),PC=['loss','def','comm','buy','taxr','waste'];
+let S=clone(D),C,Wr,ks=[];
+const R=(x,d)=>{x=n(x);if(Math.abs(x)<.005)x=0;return x.toLocaleString('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:d??(Math.abs(x)<100?2:0)})};
+const rub=x=>R(x)+' ₽',pc=x=>R(n(x)*100,1)+' %',cl=x=>x>.005?'g':x<-.005?'r':'',esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function san(j){const o=clone(D);for(const k in D){if(k==='ex')continue;if(typeof D[k]==='number'){const v=j[k]===null||j[k]===''?NaN:+j[k];if(isFinite(v))o[k]=Math.max(0,v)}else if(typeof j[k]==='string')o[k]=j[k]}
+if(Array.isArray(j.ex))o.ex=j.ex.slice(0,60).map(e=>({n:String(e.n||'').slice(0,60),t:['once','batch','sticker','set'].includes(e.t)?e.t:'batch',v:mx(0,+e.v||0),o:e.o?1:0,x:e.x?1:0}));
+if(!['circle','square','rect','custom'].includes(o.shape))o.shape='circle';if(!['print','self'].includes(o.fm))o.fm='print';if(!['rev','profit'].includes(o.taxb))o.taxb='rev';
+PC.forEach(k=>o[k]=mn(o[k],100));o.buy=mx(o.buy,1);return o}
+try{const j=JSON.parse(localStorage.getItem(K)||'null');if(j)S=san(j)}catch(e){}
+const F=(k,l,a,b,s,u)=>`<div class="f"><div class="fl"><span>${l}</span><span class="nu"><input type="number" step="any" inputmode="decimal" data-k="${k}" aria-label="${l}"><i>${u}</i></span></div><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" aria-label="${l}"></div>`;
+const SEL=(k,o)=>`<select data-k="${k}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+const rows=a=>a.map(([l,v,c])=>`<div class="rw"><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('');
+const sec=(h,b)=>`<section class="cd"><h2>${h}</h2>${b}</section>`;
+$('t0').innerHTML=`<section class="cd hero" id="hero"></section><div id="wr"></div>`+sec('Быстрые настройки',F('price','Цена набора',99,999,1,'₽')+F('comm','Комиссия WB',0,40,.5,'%')+F('log','Логистика за заказ',0,300,1,'₽')+F('sold','Выкуплено наборов',0,100,1,'шт'))+`<div class="grid" id="kp"></div><p class="mu" style="font-size:12px">Нажмите на показатель, чтобы увидеть формулу и расшифровку.</p>`;
+$('t1').innerHTML=sec('Бюджет',F('cap','Стартовый капитал',0,50000,100,'₽')+F('res','Финансовый резерв',0,10000,100,'₽')+'<div id="rb"></div>')+
+sec('Наклейка','<svg id="sv" viewBox="0 0 200 210" style="width:100%;max-height:230px"></svg>'+SEL('shape',[['circle','Круг'],['square','Квадрат'],['rect','Прямоугольник'],['custom','Произвольная площадь']])+
+`<div data-v="shape=circle">${F('d','Диаметр',5,100,1,'мм')}</div><div data-v="shape=square|rect">${F('w','Ширина (сторона)',5,150,1,'мм')}</div><div data-v="shape=rect">${F('h','Высота',5,150,1,'мм')}</div><div data-v="shape=custom">${F('area','Площадь',20,10000,10,'мм²')}</div>`+
+F('th','Средняя толщина смолы',.2,6,.1,'мм')+F('dens','Плотность смолы',.8,1.6,.01,'г/мл')+F('loss','Технологические потери смолы',0,50,1,'%')+F('def','Брак наклеек',0,60,1,'%')+'<div id="rs"></div>')+
+sec('Полимерная смола',F('rp','Цена упаковки',0,10000,50,'₽')+F('rm','Масса в упаковке',50,5000,50,'г')+F('rn','Куплено упаковок',0,20,1,'шт')+'<div id="rr"></div>')+
+sec('Виниловая плёнка',SEL('fm',[['print','Заказ в типографии (готовые наклейки)'],['self','Своя печать и контурная резка']])+
+`<div data-v="fm=print">${F('pq','Заказано наклеек',0,5000,10,'шт')}${F('pc','Стоимость заказа',0,20000,50,'₽')}</div><div data-v="fm=self">${F('sc','Стоимость листа',0,1000,5,'₽')}${F('sw','Ширина листа',50,1000,1,'мм')}${F('sh','Высота листа',50,1500,1,'мм')}${F('mar','Поля листа',0,30,1,'мм')}${F('gap','Расстояние между наклейками',0,20,.5,'мм')}${F('sn','Куплено листов',0,100,1,'шт')}${F('ink','Чернила на лист',0,300,1,'₽')}${F('cut','Контурная резка на лист',0,300,1,'₽')}${F('waste','Отходы',0,50,1,'%')}</div><div id="rf"></div>`)+
+sec('Расходы и оборудование','<div id="exl"></div><button class="btn s" id="add">+ Добавить статью</button><datalist id="dl">'+['Электронные весы','Шприцы','Дозаторы','Перчатки','Защитные очки','Стаканчики','Палочки для перемешивания','Принтер','Режущий плоттер','Электроэнергия','Оплата труда','Прочие расходы'].map(x=>`<option value="${x}">`).join('')+'</datalist><p class="mu" style="font-size:12px">Типы: разовая покупка (оборудование), на партию, на наклейку, на набор.</p>')+
+sec('Наборы и партия',F('k','Наклеек в наборе',1,20,1,'шт')+F('pk','Упаковка одного набора',0,100,1,'₽')+F('pn','Куплено упаковок',0,2000,10,'шт')+F('plan','Выпустить наклеек (0 = максимум)',0,2000,10,'шт')+'<div id="rp"></div>');
+$('t2').innerHTML=sec('Параметры продажи','<p class="mu" style="font-size:13px;margin:0">Значения — демонстрационные, не официальные тарифы Wildberries. Укажите свои.</p>'+F('price','Цена набора',99,999,1,'₽')+F('comm','Комиссия WB',0,40,.5,'%')+F('log','Логистика за заказ',0,300,1,'₽')+F('rlog','Обратная логистика (невыкуп)',0,300,1,'₽')+F('buy','Процент выкупа',1,100,1,'%')+F('sold','Выкуплено наборов',0,100,1,'шт')+F('stor','Хранение (всего)',0,5000,50,'₽')+F('acc','Приёмка (всего)',0,5000,50,'₽')+F('ads','Реклама (всего)',0,10000,50,'₽')+F('extra','Дополнительные расходы',0,5000,50,'₽')+F('taxr','Налоговая ставка',0,30,.5,'%')+SEL('taxb',[['rev','База: выручка'],['profit','База: прибыль']]))+sec('Расчёт продажи','<div id="rw"></div>');
+const ANHEAD=`<div class="seg"><button id="mp" data-an="mode" data-p="p">Прогноз</button><button id="mf" data-an="mode" data-p="f">Факт</button></div><details class="cd"><summary><h2 style="margin:0">Управление данными</h2></summary><p class="mu" style="font-size:13px">Фактическая статистика хранится отдельно от настроек. Все сбросы требуют подтверждения и могут быть отменены.</p><div class="f"><div class="fl"><span>Начальные деньги для факта</span><span class="nu"><input type="number" step="any" inputmode="decimal" id="c0"><i>₽</i></span></div></div><div class="cg"><button class="btn s" data-an="reset">Сбросить аналитику</button><button class="btn s" data-an="zero">Обнулить финансы</button><button class="btn s" data-an="batch">Новая партия</button><button class="btn s" data-an="full">Полный сброс до нуля</button><button class="btn s" data-an="demo">Демо-данные</button><button class="btn s" data-an="undo" id="undo">↶ Отменить сброс</button></div><div class="f"><div class="fl"><span>Новый расчётный период с даты</span></div><div style="display:flex;gap:6px"><input type="date" id="npd" style="flex:1"><button class="btn" style="margin:0" data-an="period">Начать</button></div></div></details>`;
+$('t3').innerHTML=ANHEAD+'<div id="pm">'+sec('Прибыль от цены продажи','<div id="c1"></div>')+sec('Прибыль от количества проданных наборов','<div id="c2"></div>')+sec('Точка безубыточности','<div id="c4"></div>')+sec('Распределение расходов','<div id="c3"></div>')+sec('Сравнение цен','<div class="tw" id="tp"></div>')+sec('Сколько продать из партии','<div class="tw" id="ts"></div>')+sec('Детализация показателей','<div id="fd"></div>')+'</div><div id="fm"></div>';
+function chart(id,ser,fx,fy,mk){const el=$(id),all=ser.flatMap(s=>s.p);if(!all.length){el.innerHTML='<p class="mu">Нет данных</p>';return}
+const W=320,H=180,L=46,B=22,T=8,Rr=8;let x0=mn(...all.map(q=>q[0])),x1=mx(...all.map(q=>q[0])),y0=mn(0,...all.map(q=>q[1])),y1=mx(0,...all.map(q=>q[1]));if(x1<=x0)x1=x0+1;if(y1<=y0)y1=y0+1;
+const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(1-(y-y0)/(y1-y0))*(H-T-B);
+let h=`<svg class="ch" viewBox="0 0 ${W} ${H}"><line class="z" x1="${L}" x2="${W-Rr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+ser.forEach(s=>h+=`<path fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:${s.c}" d="${s.p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('')}"/>`);
+if(mk!=null&&mk>=x0&&mk<=x1)h+=`<line class="z" x1="${X(mk)}" x2="${X(mk)}" y1="${T}" y2="${H-B}"/>`;
+h+=`<text x="2" y="${T+8}">${fy(y1)}</text><text x="2" y="${H-B}">${fy(y0)}</text><text x="${L}" y="${H-6}">${fx(x0)}</text><text x="${W-Rr}" y="${H-6}" text-anchor="end">${fx(x1)}</text><line class="cu" id="${id}l" y1="${T}" y2="${H-B}" visibility="hidden"/></svg><div class="tip" id="${id}t">Проведите пальцем по графику</div>`;el.innerHTML=h;
+const sv=el.firstChild,mv=e=>{const r=sv.getBoundingClientRect(),x=x0+((e.clientX-r.left)/r.width*W-L)/(W-L-Rr)*(x1-x0);let best=ser[0].p[0];ser[0].p.forEach(q=>{if(Math.abs(q[0]-x)<Math.abs(best[0]-x))best=q});
+const l=$(id+'l');l.setAttribute('x1',X(best[0]));l.setAttribute('x2',X(best[0]));l.setAttribute('visibility','visible');
+$(id+'t').innerHTML=fx(best[0])+': '+ser.map(s=>{let b=s.p[0];s.p.forEach(q=>{if(Math.abs(q[0]-best[0])<Math.abs(b[0]-best[0]))b=q});return `<b style="color:${s.c}">${fy(b[1])}</b>`}).join(' · ')};
+sv.addEventListener('pointerdown',mv);sv.addEventListener('pointermove',mv)}
+function sticker(){const g=C.g,m=mx(g.bw,g.bh,1),k=110/m,w=g.bw*k,h=g.bh*k,cx=100,cy=68,t=mx(3,mn(26,S.th*k*2.5)),by=190;
+const top=S.shape==='circle'?`<ellipse cx="${cx}" cy="${cy}" rx="${w/2}" ry="${h/2}" fill="url(#gr)"/>`:`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${mn(w,h)*.12}" fill="url(#gr)"/>`;
+$('sv').innerHTML=`<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#3fd0c9"/></linearGradient></defs>${top}<ellipse cx="${cx-w*.15}" cy="${cy-h*.25}" rx="${w*.22}" ry="${h*.12}" fill="#fff" opacity=".45"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="#1b1030" font-weight="700">${R(g.bw,1)}×${R(g.bh,1)} мм</text>
+<path d="M${cx-w/2} ${by} L${cx-w/2} ${by-t*.6} Q${cx} ${by-t*1.6} ${cx+w/2} ${by-t*.6} L${cx+w/2} ${by} Z" fill="url(#gr)"/><text x="${cx}" y="${by+14}" text-anchor="middle" font-size="10" style="fill:var(--mu)">вид сбоку · слой ${R(S.th,2)} мм (условно)</text>`}
+function render(){const c=C,r=Wr,mp=minPrice(S,c),pb=payback(S,c),free=S.cap-c.inv-S.res;
+$('hero').innerHTML=`<small class="mu">Чистая прибыль</small><div class="big ${cl(r.net)}">${rub(r.net)}</div><div class="mu">${rub(r.pps)} с набора · маржа ${pc(r.mar)} · ROI ${pc(r.roi)}</div>`;
+const w=[];if(free<-.005)w.push(`Расходы превышают бюджет. Не хватает ${rub(-free)}.`);if(S.plan>c.max)w.push(`План ${S.plan} шт больше возможного: выпуск ограничен ${c.max} шт (${c.lim}).`);if(S.sold>c.avail)w.push(`Продажи ограничены числом наборов в наличии: ${c.avail}.`);if(c.avail<1)w.push('Нет готовых наборов: проверьте материалы, размер набора и упаковку.');if(c.rleftg<-.001)w.push('Не хватает смолы.');if(r.net<-.005)w.push(`Убыток ${rub(-r.net)}.`);
+$('wr').innerHTML=w.map(x=>`<div class="wr">⚠ ${x}</div>`).join('');
+const tx=(a)=>a.join('\n');
+ks=[['Стартовый капитал',rub(S.cap),'','Задаётся вручную на вкладке «Производство».'],
+['Общие вложения',rub(c.inv),'',tx([`Оборудование (разовое): ${rub(c.once)}`,`Смола закуплена: ${rub(c.rbuy)}`,`Плёнка/наклейки: ${rub(c.fbuy)}`,`Упаковка: ${rub(c.pbuy)}`,`Расходники: ${rub(c.bt+c.es+c.exs)}`,`Реклама: ${rub(S.ads)}`,`Итого: ${rub(c.inv)}`,'Резерв не включён: это не расход, пока не потрачен.'])],
+['Произведено наклеек',R(c.prod)+' шт','',tx([`min(смола ${c.rmax}, плёнка ${c.fmax}${S.plan>0?', план '+S.plan:''})`,`Ограничение: ${c.lim}`,`Годных ${c.good}, брак ${c.bad}`])],
+['Готовых наборов',R(c.sets)+' шт','',tx([`⌊годных ${c.good} / ${S.k} в наборе⌋ = ${c.sets}`,`Ограничение упаковкой: ${S.pn} шт`,`Остаток наклеек: ${c.left}`])],
+['Себестоимость наклейки',rub(c.cst),'',tx([`(смола использ. ${rub(c.ruse)} + плёнка ${rub(c.fuse)} + расходники ${rub(c.bt+c.es)}) / годных ${c.good}`,'Брак и потери смолы уже учтены, остатки материалов не списываются.'])],
+['Себестоимость набора',rub(c.cset),'',tx([`${S.k} × ${rub(c.cst)} + упаковка ${rub(S.pk)} + расходы на набор ${rub(c.esv)}`,`Вся партия: ${rub(c.cbatch)}`])],
+['Выручка',rub(r.rev),'',`${r.so} выкупленных × ${rub(S.price)}`],
+['Комиссия WB',rub(r.comm),'',`Выручка ${rub(r.rev)} × ${S.comm}%`],
+['Логистика',rub(r.lg+r.rl),'',tx([`Заказов: ${r.ord} (выкуплено ${r.so} при выкупе ${S.buy}%)`,`Доставка: ${r.ord} × ${rub(S.log)} = ${rub(r.lg)}`,`Обратная: ${r.ord-r.so} × ${rub(S.rlog)} = ${rub(r.rl)}`])],
+['Реклама',rub(r.ads),'','Задаётся на вкладке Wildberries.'],
+['Налоги',rub(r.tax),'',S.taxb==='rev'?`Выручка ${rub(r.rev)} × ${S.taxr}%`:`max(0, прибыль до налога ${rub(r.pre)}) × ${S.taxr}%`],
+['Чистая прибыль',rub(r.net),cl(r.net),tx([`Выручка ${rub(r.rev)}`,`− комиссия ${rub(r.comm)}`,`− логистика ${rub(r.lg+r.rl)}`,`− хранение и приёмка ${rub(r.st+r.ac)}`,`− реклама ${rub(r.ads)}`,`− доп. расходы ${rub(r.ex)}`,`− себестоимость проданного ${rub(r.cogs)}`,`− оборудование (разовое) ${rub(c.once)}`,`− налоги ${rub(r.tax)}`,`= ${rub(r.net)}`])],
+['Прибыль с набора',rub(r.pps),cl(r.pps),`Чистая прибыль ${rub(r.net)} / выкуплено ${r.so}`],
+['Маржинальность',pc(r.mar),cl(r.mar),`Чистая прибыль / выручка = ${rub(r.net)} / ${rub(r.rev)}`],
+['ROI',pc(r.roi),cl(r.roi),`Чистая прибыль / общие вложения = ${rub(r.net)} / ${rub(c.inv)}`],
+['Мин. цена без убытка',mp==null?'—':rub(mp),'',mp==null?'При текущих расходах убыток при любой цене.':`Цена, при которой чистая прибыль = 0 для ${r.so} продаж (подбор делением пополам).`],
+['Продаж для окупаемости',pb==null?'—':R(pb)+' шт','',pb==null?'Партия не вернёт стартовый капитал при этой цене.':'Наименьшее число выкупленных наборов, при котором остаток денег ≥ стартовому капиталу.'],
+['Остаток денег',rub(r.cash),cl(r.cash-S.cap),tx([`Капитал ${rub(S.cap)}`,`− закупки ${rub(c.buy)}`,`+ выручка после комиссий, логистики, рекламы ${rub(r.rec)}`,`− налоги ${rub(r.tax)}`,`= ${rub(r.cash)}`,`Резерв ${rub(S.res)} входит в остаток.`])],
+['Непроданная продукция',rub(r.unsold),'',`(наборов ${c.avail-r.so} × ${rub(c.cavg)}) + остаток наклеек ${c.left} × ${rub(c.cst)}`],
+['Остаток материалов',rub(c.mat),'',`Смола ${R(c.rleftg,1)} г = ${rub(c.rleftv)}; плёнка ${rub(c.fleft)}; упаковка ${rub(c.pleft)}`]];
+$('kp').innerHTML=ks.map((k,i)=>`<button class="k" data-kpi="${i}"><small>${k[0]}</small><b class="${k[2]}">${k[1]}</b></button>`).join('');
+$('rb').innerHTML=rows([['Стартовый капитал',rub(S.cap)],['Оборудование',rub(c.once)],['Материалы (смола + плёнка)',rub(c.rbuy+c.fbuy)],['Упаковка',rub(c.pbuy)],['Расходники',rub(c.bt+c.es+c.exs)],['Рекламный бюджет',rub(S.ads)],['Финансовый резерв',rub(S.res)],['Общие вложения',rub(c.inv)],['Остаток свободных денег',rub(free),cl(free)]])+(free<-.005?`<div class="wr" style="margin-top:8px">Не хватает ${rub(-free)}</div>`:'');
+sticker();$('rs').innerHTML=rows([['Площадь',R(c.g.A,1)+' мм²'],['Объём смолы',R(c.V,3)+' мл'],['Масса смолы',R(c.M,3)+' г'],['С учётом потерь',R(c.Mf,3)+' г']]);
+$('rr').innerHTML=rows([['Стоимость грамма',rub(c.rpg)],['Расход на наклейку',R(c.Mf,3)+' г'],['Смола на наклейку',rub(c.rcost)],['Максимум наклеек из смолы',R(c.rmax)+' шт'],['Остаток смолы после выпуска',R(c.rleftg,1)+' г',c.rleftg<-.001?'r':'']]);
+$('rf').innerHTML=S.fm==='print'?rows([['Стоимость одной наклейки',rub(c.fu)],['Доступно наклеек',R(c.fmax)+' шт']]):rows([['Наклеек на листе (укладка)',R(c.ps)+' шт'],['С учётом отходов',R(c.us)+' шт'],['Нужно листов',R(c.need)+' из '+R(S.sn)],['Плёнка + печать + резка на наклейку',rub(dv(c.fuse,c.prod))],['Доступно наклеек',R(c.fmax)+' шт']]);
+$('rp').innerHTML=rows([['Максимум по материалам',R(c.max)+' шт'],['Произведено',R(c.prod)+' шт'],['Годных',R(c.good)+' шт'],['Бракованных',R(c.bad)+' шт'],['Готовых наборов',R(c.sets)+' шт'],['Остаток наклеек',R(c.left)+' шт'],['Ограничивает',c.lim],['Себестоимость наклейки',rub(c.cst)],['Себестоимость набора',rub(c.cset)],['Себестоимость партии',rub(c.cbatch)]]);
+$('rw').innerHTML=rows([['Заказов',R(r.ord)],['Выкуплено',R(r.so)],['Выручка',rub(r.rev)],['− Комиссия',rub(r.comm)],['− Логистика',rub(r.lg)],['− Обратная логистика',rub(r.rl)],['− Хранение и приёмка',rub(r.st+r.ac)],['− Реклама и прочее',rub(r.ads+r.ex)],['− Налоги',rub(r.tax)],['− Себестоимость проданного',rub(r.cogs)],['− Оборудование',rub(c.once)],['Чистая прибыль',rub(r.net),cl(r.net)]]);
+if($('t3').classList.contains('on'))charts()}
+function charts(){const c=C,pr=[],sl=[],be=[];for(let p=50;p<=800;p+=10)pr.push([p,wb(S,c,p,S.sold).net]);
+const st=mx(1,Math.ceil(c.avail/60));for(let x=0;x<=c.avail;x+=st)sl.push([x,wb(S,c,S.price,x).net]);if(c.avail%st)sl.push([c.avail,wb(S,c,S.price,c.avail).net]);
+sl.forEach(q=>be.push([q[0],wb(S,c,S.price,q[0]).rec-wb(S,c,S.price,q[0]).tax]));
+chart('c1',[{p:pr,c:'var(--ac)'}],x=>rub(x),rub,S.price);chart('c2',[{p:sl,c:'var(--ac)'}],x=>R(x)+' шт',rub,S.sold);
+chart('c4',[{p:be,c:'var(--gn)'},{p:be.map(q=>[q[0],c.buy]),c:'var(--rd)'}],x=>R(x)+' шт',rub,pb2());
+const r=Wr,it=[['Смола',c.ruse],['Плёнка',c.fuse],['Упаковка',c.sets*S.pk],['Расходники',c.bt+c.es+c.exs],['Оборудование',c.once],['Комиссия WB',r.comm],['Логистика',r.lg+r.rl],['Реклама и прочее',r.ads+r.ex+r.st+r.ac],['Налоги',r.tax]].filter(q=>q[1]>0.005),tot=it.reduce((a,q)=>a+q[1],0);
+$('c3').innerHTML=it.length?it.map((q,i)=>`<div class="rw" style="border:0;padding:0"><span>${q[0]}</span><b>${rub(q[1])} · ${pc(dv(q[1],tot))}</b></div><div class="bar"><i style="width:${dv(q[1],tot)*100}%;background:hsl(${i*40+250},70%,62%)"></i></div>`).join(''):'<p class="mu">Нет данных</p>';
+$('tp').innerHTML='<table><tr><th>Цена</th><th>Выручка</th><th>С набора</th><th>Прибыль</th><th>Маржа</th></tr>'+[199,249,299,349,399,449,499,599].map(p=>{const w=wb(S,c,p,S.sold);return `<tr><td>${p} ₽</td><td>${rub(w.rev)}</td><td class="${cl(w.pps)}">${rub(w.pps)}</td><td class="${cl(w.net)}">${rub(w.net)}</td><td class="${cl(w.mar)}">${pc(w.mar)}</td></tr>`}).join('')+'</table>';
+$('ts').innerHTML='<table><tr><th>Доля</th><th>Наборов</th><th>Выручка</th><th>Прибыль</th><th>ROI</th></tr>'+[.25,.5,.75,1].map(f=>{const w=wb(S,c,S.price,Math.floor(c.avail*f));return `<tr><td>${f*100}%</td><td>${w.so}</td><td>${rub(w.rev)}</td><td class="${cl(w.net)}">${rub(w.net)}</td><td class="${cl(w.roi)}">${pc(w.roi)}</td></tr>`}).join('')+'</table>'}
+function pb2(){const p=payback(S,C);return p}
+function sync(){document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(e.type==='range'&&k==='sold')e.max=mx(C.avail,1);if(e!==document.activeElement&&e.value!=S[k])e.value=S[k]});
+document.querySelectorAll('[data-v]').forEach(e=>{const[k,v]=e.dataset.v.split('=');e.hidden=!v.split('|').includes(S[k])})}
+function upd(){C=calc(S);Wr=wb(S,C,S.price,S.sold);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render();sync();if(window.anRender){anSave();anRender()}}
+const TY={once:'Разовая покупка',batch:'На партию',sticker:'На наклейку',set:'На набор'};
+function exl(){$('exl').innerHTML=S.ex.map((e,i)=>`<div class="ex"><input list="dl" data-ei="${i}" data-ef="n" value="${esc(e.n)}" placeholder="Название"><div class="ex2"><select data-ei="${i}" data-ef="t">${Object.keys(TY).map(k=>`<option value="${k}"${k===e.t?' selected':''}>${TY[k]}</option>`).join('')}</select><input type="number" step="any" inputmode="decimal" data-ei="${i}" data-ef="v" value="${e.v}"><button class="ib" data-del="${i}" aria-label="Удалить">✕</button></div><div class="mu" style="font-size:13px;margin-top:6px"><label><input type="checkbox" data-ei="${i}" data-ef="o"${e.o?' checked':''}> уже куплено</label> &nbsp; <label><input type="checkbox" data-ei="${i}" data-ef="x"${e.x?' checked':''}> исключить из расчёта</label></div></div>`).join('')||'<p class="mu">Список пуст</p>'}
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?mx(0,x):NaN};
+function onIn(e){const t=e.target,k=t.dataset.k;if(k){let v;if(t.tagName==='SELECT')v=t.value;else{v=num(t.value);if(isNaN(v))return;if(PC.includes(k))v=mn(v,100);if(k==='buy')v=mx(v,1)}S[k]=v;upd()}
+else if(t.dataset.ei!=null){const x=S.ex[+t.dataset.ei],f=t.dataset.ef;if(!x)return;if(f==='v'){const v=num(t.value);if(isNaN(v))return;x.v=v}else if(t.type==='checkbox')x[f]=t.checked?1:0;else x[f]=t.value;upd()}}
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+const md=h=>{$('mb').innerHTML=h+'<button class="btn s" data-x>Закрыть</button>';$('md').classList.add('on')},cls=()=>$('md').classList.remove('on');
+function dataModal(){md(`<h2>Данные</h2><p class="mu" style="font-size:13px;margin:0 0 8px">Экспорт и импорт настроек в JSON.</p><textarea id="js" spellcheck="false">${esc(JSON.stringify({app:'3d-sticker-calc',s:S,a:window.anExp?anExp():undefined},null,1))}</textarea><br><button class="btn" data-a="cp">Копировать</button><button class="btn" data-a="dl">Скачать файл</button><button class="btn" data-a="ap">Применить текст</button><button class="btn s" data-a="fl">Загрузить файл</button><input type="file" id="fi" accept=".json,application/json" hidden><br><button class="btn d" data-a="rs">Сбросить настройки</button><br>`)}
+function load(txt){try{const j=JSON.parse(txt);S=san(j.s||j);if(j.a&&window.anImp)anImp(j.a);exl();upd();cls()}catch(e){alert('Не удалось прочитать JSON')}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.tab!=null){document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('on',i==t.dataset.tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===t));scrollTo(0,0);if(t.dataset.tab==='3')charts()}
+else if(t.dataset.kpi!=null){const k=ks[+t.dataset.kpi];md(`<h2>${k[0]}</h2><div class="big ${k[2]}" style="font-size:34px">${k[1]}</div><pre>${esc(k[3])}</pre>`)}
+else if(t.dataset.del!=null){S.ex.splice(+t.dataset.del,1);exl();upd()}
+else if(t.id==='add'){S.ex.push({n:'',t:'batch',v:0});exl();upd()}
+else if(t.id==='th'){const l=document.documentElement.dataset.t==='l';document.documentElement.dataset.t=l?'':'l';document.querySelector('[name=theme-color]').content=l?'#0d1016':'#eff1f6';try{localStorage.setItem('st3d_t',l?'d':'l')}catch(e){}}
+else if(t.id==='dt')dataModal();
+else if('x'in t.dataset)cls();
+else if(t.dataset.a==='cp'){const a=$('js');a.select();try{navigator.clipboard.writeText(a.value).catch(()=>document.execCommand('copy'))}catch(e){document.execCommand('copy')}}
+else if(t.dataset.a==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('js').value],{type:'application/json'}));a.download='sticker-settings.json';document.body.appendChild(a);a.click();a.remove()}
+else if(t.dataset.a==='ap')load($('js').value);
+else if(t.dataset.a==='fl'){$('fi').click();$('fi').onchange=()=>{const f=$('fi').files[0];if(!f)return;const r=new FileReader();r.onload=()=>load(r.result);r.readAsText(f)}}
+else if(t.dataset.a==='rs')md('<h2>Сбросить настройки?</h2><p>Все значения вернутся к демонстрационным. Это действие нельзя отменить.</p><button class="btn d" data-a="rs2">Да, сбросить</button>');
+else if(t.dataset.a==='rs2'){opDemo()}});
+$('md').addEventListener('click',e=>{if(e.target.id==='md')cls()});
+try{if(localStorage.getItem('st3d_t')==='l'){document.documentElement.dataset.t='l';document.querySelector('[name=theme-color]').content='#eff1f6'}}catch(e){}
+exl();upd();
+</script><script id="an">
+const AK='st3d_a1',CATS={equipment:['Оборудование',0],resin:['Смола',1],film:['Плёнка и печать',1],pack:['Упаковка',1],consum:['Расходники партии',1],ads:['Реклама',0],other:['Прочие расходы',0]};
+const p2=x=>String(x).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const addD=(s,k)=>{const[y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d+k);return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())};
+const dfmt=s=>{const[y,m,d]=String(s).split('-');return d+'.'+m+'.'+y},Z0='0000-00-00',Z9='9999-12-31',nm=(v,d=0)=>{v=+v;return isFinite(v)?v:d},R2=x=>Math.round(n(x)*100)/100;
+const blank=()=>({m:'p',f:'b',cf:'',ct:'',ps:'',bs:today(),cur:1,nid:1,name:'Партия 1',c0:0,sales:[],exp:[],bat:[],u:null});
+let A=blank(),pend=null;
+function anSan(j){const a=blank();if(!j||typeof j!=='object')return a;const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:today();
+if(['p','f'].includes(j.m))a.m=j.m;if(['b','d','w','m','a','c'].includes(j.f))a.f=j.f;['cf','ct','ps','bs'].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(j[k]))a[k]=j[k]});if(typeof j.name==='string')a.name=j.name.slice(0,60);a.cur=nm(j.cur,1);a.c0=mx(0,nm(j.c0));
+a.sales=(Array.isArray(j.sales)?j.sales:[]).slice(0,5000).map(r=>({i:0,d:dt(r.d),q:mx(0,nm(r.q)),p:mx(0,nm(r.p)),cm:mx(0,nm(r.cm)),lg:mx(0,nm(r.lg)),ot:mx(0,nm(r.ot)),cs:mx(0,nm(r.cs)),b:nm(r.b,1),x:r.x?1:0}));
+a.exp=(Array.isArray(j.exp)?j.exp:[]).slice(0,5000).map(r=>({i:0,d:dt(r.d),n:String(r.n||'').slice(0,60),c:CATS[r.c]?r.c:'other',a:mx(0,nm(r.a)),b:nm(r.b,1),x:r.x?1:0}));
+let id=1;a.sales.forEach(r=>r.i=id++);a.exp.forEach(r=>r.i=id++);a.nid=id;
+a.bat=(Array.isArray(j.bat)?j.bat:[]).slice(0,200).map(b=>({i:nm(b.i),n:String(b.n||'').slice(0,60),s:dt(b.s),e:dt(b.e),q:nm(b.q),rev:nm(b.rev),net:nm(b.net),cash:nm(b.cash),fn:nm(b.fn),l:(Array.isArray(b.l)?b.l:[]).slice(0,30).map(x=>[String(x[0]).slice(0,80),String(x[1]).slice(0,40)])}));
+a.u=j.u&&j.u.A&&j.u.S?{l:String(j.u.l||'').slice(0,80),t:String(j.u.t||''),S:j.u.S,A:j.u.A}:null;return a}
+function anLoad(){let j=null;try{j=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}if(j)A=anSan(j);else{A=blank();A.c0=S.cap}}
+function anSave(){try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}}
+function anExp(){const a=clone(A);a.u=null;return a}
+function anImp(j){const u=A.u;A=anSan(j);A.u=u}
+function snap(l){A.u=null;const c=clone(A);A.u={l,t:new Date().toLocaleString('ru-RU'),S:clone(S),A:c}}
+function agg(a,b,bt){const o={rev:0,q:0,wc:0,wl:0,wo:0,cg:0,ip:0,pe:0,ls:[],le:[]};
+for(const r of A.sales){if(r.x||r.d<a||r.d>b||(bt&&r.b!==A.cur))continue;o.q+=r.q;o.rev+=r.q*r.p;o.wc+=r.cm;o.wl+=r.lg;o.wo+=r.ot;o.cg+=r.q*r.cs;o.ls.push(r)}
+for(const e of A.exp){if(e.x||e.d<a||e.d>b||(bt&&e.b!==A.cur))continue;if(CATS[e.c][1])o.ip+=e.a;else o.pe+=e.a;o.le.push(e)}
+o.wb=o.wc+o.wl+o.wo;o.pbt=o.rev-o.wb-o.cg-o.pe;o.tax=mx(0,S.taxb==='rev'?o.rev:o.pbt)*S.taxr/100;o.net=o.pbt-o.tax;o.cash=o.rev-o.wb-o.ip-o.pe-o.tax;o.inv=o.ip-o.cg;return o}
+function rng(){const t=today(),f=A.f;let a=Z0,b=Z9;if(f==='d'){a=t;b=t}else if(f==='w'){a=addD(t,-6);b=t}else if(f==='m'){a=addD(t,-29);b=t}else if(f==='c'){a=A.cf||Z0;b=A.ct||Z9}else if(f==='b')a=A.bs||Z0;
+if(f!=='a'&&f!=='c'&&A.ps&&a<A.ps)a=A.ps;return[a,b]}
+function autoSale(q,p,s=S,c=C){const ord=q>0?Math.ceil(q/(mx(s.buy,1)/100)-1e-9):0;return{cm:q*p*s.comm/100,lg:ord*s.log,ot:(ord-q)*s.rlog,cs:c.cavg}}
+function demoA(){const a=blank(),t=today(),d0=addD(t,-6),cc=calc(D);a.bs=d0;a.c0=D.cap;
+const E=(d,nn,c,v)=>a.exp.push({i:a.nid++,d,n:nn,c,a:v,b:1,x:0}),Sl=(d,q)=>{const x=autoSale(q,D.price,D,cc);a.sales.push({i:a.nid++,d,q,p:D.price,cm:x.cm,lg:x.lg,ot:x.ot,cs:x.cs,b:1,x:0})};
+E(d0,'Смола 500 г','resin',1200);E(d0,'Печать и резка 300 шт','film',1500);E(d0,'Электронные весы','equipment',400);E(d0,'Шприцы и расходники','consum',300);E(d0,'Средства защиты','equipment',500);E(addD(t,-5),'Упаковка','pack',600);
+Sl(addD(t,-2),20);Sl(t,14);return a}
+function zeroS(){const o=clone(D);for(const k in D)if(typeof D[k]==='number')o[k]=0;o.k=1;o.buy=100;o.ex=[];return o}
+const fin=()=>{exl();upd();cls()},keep=a=>{a.u=A.u;A=a};
+function opReset(){snap('Сброс аналитики');A.sales=[];A.exp=[];fin()}
+function opZero(){snap('Обнуление финансов');A.sales=[];A.exp=[];A.c0=0;['cap','res','ads','stor','acc','extra','sold'].forEach(k=>S[k]=0);fin()}
+function opPeriod(d){snap('Новый период с '+dfmt(d));A.ps=d;fin()}
+function opFull(){snap('Полный сброс до нуля');S=zeroS();keep(blank());fin()}
+function opDemo(){snap('Демо-данные');S=clone(D);keep(demoA());fin()}
+function undo(){if(!A.u)return;const u=A.u;S=san(u.S);const a=anSan(u.A);a.u=null;A=a;fin()}
+function opBatch(){snap('Новая партия');const ag=agg(Z0,Z9,true),has=ag.ls.length+ag.le.length>0,cashAct=A.c0+agg(Z0,Z9,false).cash,so=has?ag.q:Wr.so;
+A.bat.push({i:A.cur,n:A.name,s:A.bs,e:today(),q:ag.q,rev:ag.rev,net:ag.net,cash:cashAct,fn:Wr.net,l:[['Произведено',R(C.prod)+' шт'],['Годных',R(C.good)+' шт'],['Готовых наборов',R(C.sets)+' шт'],['Продано (факт)',R(ag.q)+' шт'],['Выручка (факт)',rub(ag.rev)],['Чистая прибыль (факт)',rub(ag.net)],['Прогноз прибыли',rub(Wr.net)],['Остаток смолы',R(C.rleftg,1)+' г'],['Себестоимость набора',rub(C.cset)]]});
+const g0=mx(0,C.avail-so),g0c=C.cavg,cash=has?cashAct:Wr.cash;
+S.rn=S.rm>0?+mx(0,C.rleftg/S.rm).toFixed(4):0;S.orn=S.rn;
+if(S.fm==='print'){const q=mx(0,S.pq-C.prod);S.pc=+(q*C.fu).toFixed(2);S.pq=q;S.opq=q}else{S.sn=mx(0,S.sn-C.need);S.osn=S.sn}
+S.pn=mx(0,S.pn-C.sets);S.opn=S.pn;S.g0=g0;S.g0c=g0c;S.ex.forEach(e=>{if(e.t==='once')e.o=1});S.ads=S.stor=S.acc=S.extra=0;S.sold=0;S.plan=0;S.cap=mx(0,Math.round(cash));
+A.cur+=1;A.name='Партия '+A.cur;A.bs=today();fin()}
+/*ENDPURE*/
+const det=(l,v,c,ls)=>`<details class="dt"><summary><span>${l}</span><b class="${c||''}">${v}</b></summary>${rows(ls)}</details>`,detT=(l,v,c,t)=>`<details class="dt"><summary><span>${l}</span><b class="${c||''}">${v}</b></summary><pre>${esc(t)}</pre></details>`;
+function ask(t,x,fn,lab){pend=fn;md(`<h2>${t}</h2><p>${x}</p><button class="btn d" data-an="ok">${lab||'Подтвердить'}</button>`)}
+const ff=(id,l,t,v)=>`<div class="f"><div class="fl"><span>${l}</span></div><input id="${id}" type="${t}"${t==='number'?' step="any" inputmode="decimal"':''} value="${esc(v)}" style="width:100%"></div>`;
+function frmSale(i){const r=i?A.sales.find(x=>x.i===i):null;if(i&&!r)return;const v=r||Object.assign({d:today(),q:1,p:S.price},autoSale(1,S.price));
+md(`<h2>${r?'Изменить продажу':'Новая продажа'}</h2>`+ff('sf_d','Дата','date',v.d)+ff('sf_q','Выкуплено наборов','number',v.q)+ff('sf_p','Цена набора, ₽','number',v.p)+ff('sf_cm','Комиссия WB, ₽','number',R2(v.cm))+ff('sf_lg','Логистика, ₽','number',R2(v.lg))+ff('sf_ot','Возвраты, хранение, прочее, ₽','number',R2(v.ot))+ff('sf_cs','Себестоимость набора, ₽','number',R2(v.cs))+`<button class="btn" data-an="ss" data-p="${i}">Сохранить</button><button class="btn s" data-an="sfill">Рассчитать по настройкам</button>`)}
+function frmExp(i){const r=i?A.exp.find(x=>x.i===i):null;if(i&&!r)return;const v=r||{d:today(),n:'',c:'resin',a:0};
+md(`<h2>${r?'Изменить расход':'Новый расход'}</h2>`+ff('ef_d','Дата','date',v.d)+ff('ef_n','Название','text',v.n)+`<div class="f"><div class="fl"><span>Категория</span></div><select id="ef_c">${Object.keys(CATS).map(k=>`<option value="${k}"${k===v.c?' selected':''}>${CATS[k][0]}${CATS[k][1]?' (в остатки)':' (расход)'}</option>`).join('')}</select></div>`+ff('ef_a','Сумма, ₽','number',v.a)+`<button class="btn" data-an="se" data-p="${i}">Сохранить</button>`)}
+function saveSale(i){const g=id=>$(id).value,q=num(g('sf_q')),p=num(g('sf_p')),cm=num(g('sf_cm')),lg=num(g('sf_lg')),ot=num(g('sf_ot')),cs=num(g('sf_cs')),o={d:g('sf_d')||today(),q,p,cm,lg,ot,cs};if([q,p,cm,lg,ot,cs].some(isNaN)){alert('Проверьте числа');return}
+if(i)Object.assign(A.sales.find(x=>x.i===i),o);else A.sales.push(Object.assign({i:A.nid++,b:A.cur,x:0},o));cls();upd()}
+function saveExp(i){const a=num($('ef_a').value);if(isNaN(a)){alert('Проверьте сумму');return}const o={d:$('ef_d').value||today(),n:$('ef_n').value.slice(0,60),c:$('ef_c').value,a};
+if(i)Object.assign(A.exp.find(x=>x.i===i),o);else A.exp.push(Object.assign({i:A.nid++,b:A.cur,x:0},o));cls();upd()}
+function renderFact(){const[a,b]=rng(),bt=A.f==='b',o=agg(a,b,bt),op=a>Z0?agg(Z0,addD(a,-1),false):agg('1','0',false);
+const cash0=A.c0+op.cash,inv0=op.inv,cash1=cash0+o.cash,inv1=inv0+o.inv,dif=(cash1-cash0)-(o.net-(inv1-inv0)),base=o.ip+o.pe+inv0,none=[['Нет записей','—']];
+const sl=o.ls.map(r=>[dfmt(r.d)+' · '+R(r.q)+' × '+rub(r.p),rub(r.q*r.p)]),cg=o.ls.map(r=>[dfmt(r.d)+' · '+R(r.q)+' × '+rub(r.cs),rub(r.q*r.cs)]),el=e=>[dfmt(e.d)+' · '+(e.n||CATS[e.c][0])+' ('+CATS[e.c][0]+')',rub(e.a)],pe=o.le.filter(e=>!CATS[e.c][1]).map(el),ip=o.le.filter(e=>CATS[e.c][1]).map(el);
+const left=bt?mx(0,C.avail-o.q):null;
+const K2=[['Выручка',rub(o.rev),'',sl.length?sl:none],['Удержания Wildberries',rub(o.wb),'',[['Комиссия',rub(o.wc)],['Логистика',rub(o.wl)],['Возвраты, хранение, прочее',rub(o.wo)]]],
+['Себестоимость проданного',rub(o.cg),'',cg.length?cg:none],['Расходы периода',rub(o.pe),'',pe.length?pe:none],['Закупки материалов (в остатки, не расход)',rub(o.ip),'',ip.length?ip:none],
+['Налог',rub(o.tax),'',[['База: '+(S.taxb==='rev'?'выручка':'прибыль до налога'),rub(S.taxb==='rev'?o.rev:o.pbt)],['Ставка',R(S.taxr,1)+' %']]],
+['Чистая прибыль',rub(o.net),cl(o.net),[['Выручка',rub(o.rev)],['− Удержания WB',rub(o.wb)],['− Себестоимость проданного',rub(o.cg)],['− Расходы периода',rub(o.pe)],['= Прибыль до налога',rub(o.pbt),cl(o.pbt)],['− Налог',rub(o.tax)]]],
+['Маржинальность',pc(dv(o.net,o.rev)),cl(o.net),[['Чистая прибыль',rub(o.net)],['Выручка',rub(o.rev)]]],
+['ROI',base>0?pc(o.net/base):'—',cl(o.net),[['Чистая прибыль',rub(o.net)],['Вложено: закупки периода',rub(o.ip+o.pe)],['+ остатки на начало',rub(inv0)],['= база',rub(base)]]],
+['Остаток денег',rub(cash1),cl(cash1-cash0),[['На начало',rub(cash0)],['+ Выручка',rub(o.rev)],['− Удержания WB',rub(o.wb)],['− Закупки материалов',rub(o.ip)],['− Расходы периода',rub(o.pe)],['− Налог',rub(o.tax)]]],
+['Материалы и продукция (стоимость)',rub(inv1),'',[['На начало',rub(inv0)],['+ Закупки материалов',rub(o.ip)],['− Себестоимость проданного',rub(o.cg)]]],
+['Продано наборов',R(o.q)+' шт','',[['Записей продаж',R(o.ls.length)]].concat(bt?[['Осталось наборов в партии',R(left)+' шт']]:[])],
+['Сверка (контроль)',Math.abs(dif)<.01?'✓ сходится':'⚠ '+rub(dif),Math.abs(dif)<.01?'g':'r',[['Δ денег',rub(cash1-cash0)],['Прибыль − Δ остатков',rub(o.net-(inv1-inv0))],['Разница',rub(dif)]]]];
+const ch=[['b','Партия'],['d','Сегодня'],['w','Неделя'],['m','Месяц'],['a','Всё'],['c','Период']].map(x=>`<button class="${A.f===x[0]?'on':''}" data-an="flt" data-p="${x[0]}">${x[1]}</button>`).join('');
+const inR=r=>r.d>=a&&r.d<=b&&(!bt||r.b===A.cur),srt=(x,y)=>y.d<x.d?-1:y.d>x.d?1:y.i-x.i;
+const sR=A.sales.filter(inR).sort(srt).map(r=>`<div class="rec${r.x?' off':''}"><div><b>${dfmt(r.d)}</b> · ${R(r.q)} × ${rub(r.p)}<div class="mu" style="font-size:12px">удержания ${rub(r.cm+r.lg+r.ot)} · себест. ${rub(r.q*r.cs)}</div></div><div><button class="btn s sm" data-an="xs" data-p="${r.i}">${r.x?'Вкл':'Искл'}</button><button class="btn s sm" data-an="es" data-p="${r.i}">✎</button><button class="btn s sm" data-an="ds" data-p="${r.i}">🗑</button></div></div>`).join('')||'<p class="mu">Нет записей</p>';
+const eR=A.exp.filter(inR).sort(srt).map(r=>`<div class="rec${r.x?' off':''}"><div><b>${dfmt(r.d)}</b> · ${esc(r.n||CATS[r.c][0])} · ${rub(r.a)}<div class="mu" style="font-size:12px">${CATS[r.c][0]} · ${CATS[r.c][1]?'в остатки':'расход периода'}${r.x?' · исключено из расчёта':''}</div></div><div><button class="btn s sm" data-an="xe" data-p="${r.i}">${r.x?'Вкл':'Искл'}</button><button class="btn s sm" data-an="ee" data-p="${r.i}">✎</button><button class="btn s sm" data-an="de" data-p="${r.i}">🗑</button></div></div>`).join('')||'<p class="mu">Нет записей</p>';
+const ar=A.bat.slice().reverse().map(x=>`<div class="rec"><div><b>${esc(x.n)}</b><div class="mu" style="font-size:12px">${dfmt(x.s)} – ${dfmt(x.e)} · продано ${R(x.q)} · факт ${rub(x.net)} · прогноз ${rub(x.fn)}</div></div><div><button class="btn s sm" data-an="bd" data-p="${x.i}">⋯</button><button class="btn s sm" data-an="bx" data-p="${x.i}">🗑</button></div></div>`).join('')||'<p class="mu">Архив пуст</p>';
+$('fm').innerHTML=sec('Фильтр',`<div class="chips">${ch}</div>`+(A.f==='c'?`<div style="display:flex;gap:6px"><input type="date" id="cf" value="${A.cf}" style="flex:1"><input type="date" id="ct" value="${A.ct}" style="flex:1"></div>`:'')+`<p class="mu" style="font-size:13px;margin:8px 0 0">${A.f==='b'?esc(A.name)+' · ':''}${a===Z0?'с начала':dfmt(a)} — ${b===Z9?'сейчас':dfmt(b)}${A.ps&&A.f!=='a'&&A.f!=='c'?' · период с '+dfmt(A.ps):''}</p>`)+
+sec('Фактические результаты',K2.map(k=>det(k[0],k[1],k[2],k[3])).join(''))+sec('Продажи','<button class="btn s" data-an="es" data-p="0">+ Продажа</button>'+sR)+sec('Расходы','<button class="btn s" data-an="ee" data-p="0">+ Расход</button>'+eR)+sec('Архив партий',ar)}
+function anRender(){if(!$('fm'))return;$('mp').classList.toggle('on',A.m==='p');$('mf').classList.toggle('on',A.m==='f');$('pm').hidden=A.m!=='p';$('fm').hidden=A.m!=='f';
+const u=$('undo');u.disabled=!A.u;u.textContent=A.u?'↶ Отменить: '+A.u.l:'↶ Отменить сброс';if(document.activeElement!==$('c0'))$('c0').value=A.c0;
+if(A.m==='p')$('fd').innerHTML=ks.map(k=>detT(k[0],k[1],k[2],k[3])).join('');else renderFact()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-an]');if(!t)return;const a=t.dataset.an,p=t.dataset.p,i=+p;
+const rec=(L,n)=>L.find(x=>x.i===i);
+switch(a){
+case'mode':A.m=p;anSave();anRender();if(p==='p')charts();break;
+case'flt':A.f=p;anSave();anRender();break;
+case'ok':{const f=pend;pend=null;cls();if(f)f();break}
+case'reset':ask('Сбросить аналитику?','Будут удалены все записи продаж и расходов. Настройки производства, закупочные цены, оборудование и остатки материалов сохранятся. Сброс можно отменить.',opReset);break;
+case'zero':ask('Обнулить финансовые показатели?','Записи продаж и расходов будут удалены, а капитал, резерв, реклама, хранение, приёмка, доп. расходы, начальные деньги и план продаж станут 0. Параметры производства сохранятся.',opZero);break;
+case'batch':ask('Создать новую партию?','Текущая партия уйдёт в архив. Остатки смолы, плёнки, упаковки и непроданные наборы перейдут в новую партию, купленное оборудование не будет считаться повторно.',opBatch);break;
+case'full':ask('Полный сброс до нуля?','Все настройки и данные станут нулевыми, без демонстрационных значений. Сброс можно отменить.',opFull);break;
+case'demo':ask('Восстановить демо-данные?','Текущие настройки и записи будут заменены демонстрационными. Сброс можно отменить.',opDemo);break;
+case'undo':if(A.u)ask('Отменить последний сброс?','«'+esc(A.u.l)+'» от '+esc(A.u.t)+'. Текущие данные будут заменены состоянием до сброса.',undo,'Отменить сброс');break;
+case'period':{const d=$('npd').value;if(!d){md('<p>Выберите дату начала периода.</p>');break}ask('Начать новый период с '+dfmt(d)+'?','Остатки денег, материалов и продукции сохранятся как начальные. Прошлые закупки не будут считаться расходами нового периода, но себестоимость использованных материалов учитывается. Записи не удаляются.',()=>opPeriod(d));break}
+case'es':frmSale(i);break;case'ee':frmExp(i);break;
+case'ss':saveSale(i);break;case'se':saveExp(i);break;
+case'sfill':{const q=num($('sf_q').value),pr=num($('sf_p').value);if(isNaN(q)||isNaN(pr))break;const x=autoSale(q,pr);$('sf_cm').value=R2(x.cm);$('sf_lg').value=R2(x.lg);$('sf_ot').value=R2(x.ot);$('sf_cs').value=R2(x.cs);break}
+case'xs':{const r=rec(A.sales);if(r){r.x=r.x?0:1;upd()}break}
+case'xe':{const r=rec(A.exp);if(r){r.x=r.x?0:1;upd()}break}
+case'ds':ask('Удалить продажу?','Запись будет удалена из истории.',()=>{A.sales=A.sales.filter(x=>x.i!==i);upd()});break;
+case'de':ask('Удалить расход?','Запись будет удалена из истории. Чтобы сохранить её, но не учитывать в расчёте, используйте «Искл».',()=>{A.exp=A.exp.filter(x=>x.i!==i);upd()});break;
+case'bd':{const x=A.bat.find(y=>y.i===i);if(x)md(`<h2>${esc(x.n)}</h2><p class="mu">${dfmt(x.s)} – ${dfmt(x.e)}</p>`+rows(x.l.concat([['Остаток денег на конец',rub(x.cash)]])));break}
+case'bx':ask('Удалить партию из архива?','Будет удалена только архивная карточка, записи продаж и расходов останутся.',()=>{A.bat=A.bat.filter(x=>x.i!==i);upd()});break}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cf'||t.id==='ct'){A[t.id]=t.value;anSave();anRender()}});
+document.addEventListener('input',e=>{if(e.target.id==='c0'){const v=num(e.target.value);if(!isNaN(v)){A.c0=v;anSave();anRender()}}});
+anLoad();upd();
+</script>
+
+</body></html>
